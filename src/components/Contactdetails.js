@@ -16,12 +16,6 @@ export default function Contactdetails() {
             phone: "+91-7838319290",
             email: "Parthiban.Gnanasambandam@techlair.com",
         },
-        {
-            name: "Deepankumar Jeganathan",
-            role: "(Head- Operations)",
-            phone: "+91-9110061650",
-            email: "Deepankumar.J@techlair.com",
-        },
     ];
 
     return (
