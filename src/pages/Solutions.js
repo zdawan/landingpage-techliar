@@ -5,8 +5,6 @@ import Navbar from "../components/Navbar";
 import { ArrowRight, Diamond, Search, CheckCircle2, Cpu, Wrench, Shield, Factory } from "lucide-react";
 import Link from "next/link";
 import EngineeringProcess from "@/components/EngineeringProcess";
-import WhyChoose from "@/components/WhyChoose";
-import IndustriesWeWork from "@/components/IndustriesWeWork";
 import FinalCTA from "@/components/FinalCTA";
 import EngineeringCapabilitiesStack from "@/components/EngineeringCapabilitiesStack";
 import Contactdetails from "@/components/Contactdetails";
@@ -41,13 +39,13 @@ export default function Solutions() {
 
             {/* ================= HERO SECTION ================= */}
 
-            <section className="relative min-h-[720px] overflow-hidden bg-black">
+            <section className="relative min-h-[640px] overflow-hidden bg-black sm:min-h-[720px]">
 
                 {/* BACKGROUND IMAGE WITH VIGNETTE */}
                 <div
                     className="absolute inset-0 bg-cover bg-[center_35%] bg-no-repeat transition-transform duration-1000 scale-105"
                     style={{
-                        backgroundImage: "url('/images/solutions.jpg')",
+                        backgroundImage: "url('/contents/0264.jpg.jpeg')",
                     }}
                 >
                     {/* DARK GRADIENT OVERLAY */}
@@ -61,7 +59,7 @@ export default function Solutions() {
                 </div>
 
                 {/* HERO CONTENT CONTAINER */}
-                <div className="relative z-20 flex min-h-[720px] items-center justify-center px-6 pt-20 text-center">
+                <div className="relative z-20 flex min-h-[640px] items-center justify-center px-6 pt-16 text-center sm:min-h-[720px] sm:pt-20">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -119,11 +117,11 @@ export default function Solutions() {
 
             {/* ================= OVERVIEW SECTION ================= */}
 
-            <section className="relative bg-white py-24 md:py-32 px-6 md:px-12">
+            <section className="relative bg-white px-6 py-14 sm:py-24 md:px-12 md:py-32">
 
                 <div className="mx-auto max-w-[1280px]">
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
 
                         {/* LEFT COLUMN: TEXT CONTENT */}
                         <motion.div
@@ -134,23 +132,23 @@ export default function Solutions() {
                             className="lg:col-span-5 flex flex-col"
                         >
                             {/* EYEBROW */}
-                            <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                            <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-6">
                                 <Diamond size={14} strokeWidth={1.5} className="text-[#0274F5]" />
                                 <span>Overview</span>
                             </div>
 
                             {/* HEADING */}
-                            <h2 className="text-[36px] sm:text-[44px] lg:text-[50px] font-medium leading-[1.08] tracking-[-0.035em] text-[#111111]">
+                            <h2 className="text-[32px] font-medium leading-[1.08] tracking-[-0.035em] text-[#111111] sm:text-[44px] lg:text-[50px]">
                                 Built for Complex Engineering Challenges
                             </h2>
 
                             {/* DESCRIPTION */}
-                            <p className="mt-6 text-base sm:text-lg leading-[1.65] text-[#55595E]">
+                            <p className="mt-4 text-[15px] leading-[1.65] text-[#55595E] sm:mt-6 sm:text-lg">
                                 Every industry has unique technical requirements. Our multidisciplinary engineering team combines software, electronics, mechanical design, and manufacturing expertise to deliver scalable, reliable, and production-ready solutions across diverse sectors.
                             </p>
 
                             {/* FAST HIGHLIGHTS */}
-                            <div className="mt-8 flex flex-col gap-3 pt-2">
+                            <div className="mt-6 flex flex-col gap-2.5 pt-1 sm:mt-8 sm:gap-3 sm:pt-2">
                                 {[
                                     "Multidisciplinary engineering synergy",
                                     "Turnkey design-to-production pipeline",
@@ -173,13 +171,13 @@ export default function Solutions() {
                             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                             className="lg:col-span-7"
                         >
-                            <div className="relative min-h-[480px] sm:min-h-[520px] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-[#F2F7FE] via-[#EBF3FF] to-[#E2EFFF] p-6 sm:p-10 border border-[#D2E4FC] shadow-[0_20px_50px_rgba(2,116,245,0.06)] flex flex-col justify-center items-center">
+                            <div className="relative flex min-h-[360px] w-full flex-col items-center justify-center overflow-hidden rounded-[32px] border border-[#D2E4FC] bg-gradient-to-br from-[#F2F7FE] via-[#EBF3FF] to-[#E2EFFF] p-4 shadow-[0_20px_50px_rgba(2,116,245,0.06)] sm:min-h-[520px] sm:p-10">
 
                                 {/* FLOATING CARD WIDGET matching mockup */}
                                 <div className="relative z-10 w-full max-w-[420px] flex flex-col gap-3 transition-transform duration-500 hover:scale-[1.02]">
 
                                     {/* CARD HEADER: ATTENDEES / TEAM */}
-                                    <div className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-gray-100">
+                                    <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-3 shadow-[0_10px_30px_rgba(0,0,0,0.06)] sm:p-4">
                                         <div>
                                             <h4 className="text-sm font-semibold text-gray-900">
                                                 Active Engineering Team
@@ -214,11 +212,11 @@ export default function Solutions() {
                                     </div>
 
                                     {/* CARD DISCIPLINE LIST */}
-                                    <div className="flex flex-col gap-2 rounded-2xl bg-white p-3 sm:p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)] border border-gray-100/90">
+                                    <div className="flex flex-col gap-1.5 rounded-2xl border border-gray-100/90 bg-white p-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.08)] sm:gap-2 sm:p-4">
                                         {teams.map((t, i) => (
                                             <div
                                                 key={i}
-                                                className="flex items-center justify-between rounded-xl p-2.5 transition-colors hover:bg-gray-50/80"
+                                                className="flex items-center justify-between rounded-xl p-2 transition-colors hover:bg-gray-50/80 sm:p-2.5"
                                             >
                                                 <div className="flex items-center gap-3">
                                                     <img
@@ -285,11 +283,7 @@ export default function Solutions() {
 
             <EngineeringCapabilitiesStack />
 
-            <IndustriesWeWork />
-
             <EngineeringProcess />
-
-            <WhyChoose />
 
             <Contactdetails />
 

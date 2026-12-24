@@ -10,7 +10,6 @@ import {
     HeartPulse,
     Shield,
     Factory,
-    Cpu,
     Wrench,
     Sparkles,
     Menu,
@@ -46,17 +45,6 @@ export default function Navbar() {
             href: "/projects/industrial-automation",
             icon: Factory,
             stats: "99.9% Uptime • Industry 4.0",
-        },
-        {
-            id: "embedded",
-            title: "Embedded Systems & IoT",
-            category: "Hardware & Firmware",
-            badge: "New",
-            desc: "Custom PCB design, real-time OS firmware development & low-latency edge computing.",
-            image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80",
-            href: "/projects/embedded-iot",
-            icon: Cpu,
-            stats: "Real-time RTOS • Edge AI",
         },
     ];
 
@@ -474,7 +462,7 @@ export default function Navbar() {
                                                 animate={{ opacity: 1, height: "auto" }}
                                                 exit={{ opacity: 0, height: 0 }}
                                                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                                className="mt-2 flex flex-col gap-2 overflow-hidden pl-3 border-l-2 border-[#0274F5]/30 ml-3"
+                                                className="ml-2 mt-1 flex flex-col gap-1 overflow-hidden border-l-2 border-[#0274F5]/30 pl-2 sm:ml-3 sm:mt-2 sm:gap-2 sm:pl-3"
                                             >
                                                 {solutionsList.map((item) => {
                                                     const IconComp = item.icon;
@@ -483,26 +471,24 @@ export default function Navbar() {
                                                             key={item.id}
                                                             href={item.href}
                                                             onClick={() => setIsMobileMenuOpen(false)}
-                                                            className="flex items-center gap-4 rounded-xl p-3.5 transition hover:bg-gray-100"
+                                                            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 transition hover:bg-gray-100 sm:gap-4 sm:p-3.5"
                                                         >
-                                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0274F5]/10 text-[#0274F5]">
-                                                                <IconComp className="h-6 w-6" />
+                                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0274F5]/10 text-[#0274F5] sm:h-12 sm:w-12">
+                                                                <IconComp className="h-5 w-5 sm:h-6 sm:w-6" />
                                                             </div>
-                                                            <div className="flex flex-col min-w-0">
-                                                                <div className="flex items-center gap-2.5">
-                                                                    <span className="text-xl sm:text-2xl font-semibold text-gray-900 truncate">
-                                                                        {item.title}
-                                                                    </span>
-                                                                    {item.badge && (
-                                                                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#0274F5]/10 text-[#0274F5]">
-                                                                            {item.badge}
-                                                                        </span>
-                                                                    )}
-                                                                </div>
-                                                                <span className="text-sm sm:text-base text-gray-500 font-normal truncate mt-0.5">
+                                                            <div className="flex min-w-0 flex-1 flex-col">
+                                                                <span className="break-words text-[15px] font-semibold leading-tight text-gray-900 sm:text-xl sm:leading-normal">
+                                                                    {item.title}
+                                                                </span>
+                                                                <span className="mt-0.5 break-words text-xs font-normal text-gray-500 sm:text-sm">
                                                                     {item.category}
                                                                 </span>
                                                             </div>
+                                                            {item.badge && (
+                                                                <span className="hidden shrink-0 rounded-full bg-[#0274F5]/10 px-2.5 py-0.5 text-xs font-semibold text-[#0274F5] sm:inline-flex">
+                                                                    {item.badge}
+                                                                </span>
+                                                            )}
                                                         </Link>
                                                     );
                                                 })}

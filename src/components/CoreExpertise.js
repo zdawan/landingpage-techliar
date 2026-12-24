@@ -8,31 +8,22 @@ const expertiseItems = [
         title: "Product Development",
         description:
             "Connect your AI with the tools you already use every day to keep data aligned and workflows seamlessly.",
-        image: "/images/hero.png",
+        image: "/contents/product development.png",
+        fit: "cover",
     },
     {
         title: "Automation Solutions",
         description:
             "Design intelligent automation systems that simplify processes, improve efficiency, create reliable workflows.",
-        image: "/images/hero.png",
+        image: "/contents/automation.png",
+        fit: "cover",
     },
     {
-        title: "Vehicle Engineering",
+        title: "Automotive Engineering",
         description:
-            "Develop practical vehicle engineering solutions combining mechanical, electrical and intelligent systems.",
-        image: "/images/hero.png",
-    },
-    {
-        title: "Mechanical Engineering",
-        description:
-            "Engineer precise mechanical systems, components and assemblies designed for real-world performance.",
-        image: "/images/hero.png",
-    },
-    {
-        title: "Prototyping & Testing",
-        description:
-            "Turn engineering concepts into working prototypes and validate them through practical testing.",
-        image: "/images/hero.png",
+            "Develop practical automotive solutions that bring mechanical and electrical systems together for real-world use.",
+        image: "/contents/0264.jpg.jpeg",
+        fit: "cover",
     },
 ];
 
@@ -50,9 +41,9 @@ export default function CoreExpertise() {
     }, [activeIndex]);
 
     return (
-        <section className="bg-white px-6 py-24 md:px-10 lg:py-32">
+        <section className="bg-white px-6 py-14 sm:py-24 md:px-10 lg:py-32">
 
-            <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-stretch gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
 
                 {/* ================= LEFT ================= */}
 
@@ -61,7 +52,7 @@ export default function CoreExpertise() {
                     <div>
                         {/* LABEL */}
 
-                        <div className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                        <div className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-6">
 
                             <Diamond
                                 size={14}
@@ -78,7 +69,7 @@ export default function CoreExpertise() {
 
                         {/* HEADING */}
 
-                        <h2 className="max-w-[540px] text-[42px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
+                        <h2 className="max-w-[540px] text-[34px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
 
                             End-to-End Engineering
                             <br />
@@ -91,7 +82,7 @@ export default function CoreExpertise() {
 
                     {/* ================= EXPERTISE LIST ================= */}
 
-                    <div className="mt-10 max-w-[560px]">
+                    <div className="mt-7 max-w-[560px] sm:mt-10">
 
                         {expertiseItems.map((item, index) => {
 
@@ -173,9 +164,9 @@ export default function CoreExpertise() {
 
                 {/* ================= RIGHT IMAGE ================= */}
 
-                <div className="relative flex h-full w-full min-h-[440px] items-stretch justify-center lg:justify-end">
+                <div className="relative flex h-full w-full min-h-[280px] items-stretch justify-center sm:min-h-[440px] lg:justify-end">
 
-                    <div className="relative h-full min-h-[440px] w-full overflow-hidden rounded-2xl bg-[#F1F7FD] shadow-xl">
+                    <div className="relative h-full min-h-[280px] w-full overflow-hidden rounded-2xl bg-[#111111] shadow-xl sm:min-h-[440px]">
 
                         {/* IMAGE */}
 
@@ -185,8 +176,9 @@ export default function CoreExpertise() {
                                 key={item.title}
                                 src={item.image}
                                 alt={item.title}
+                                style={{ objectPosition: item.position || "center" }}
                                 className={`
-                  absolute inset-0 h-full w-full object-cover
+                  absolute inset-0 h-full w-full ${item.fit === "cover" ? "object-cover" : "object-contain"}
                   transition-all duration-700
                   ${index === activeIndex
                                         ? "scale-100 opacity-100"

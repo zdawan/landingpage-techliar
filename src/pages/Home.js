@@ -5,16 +5,43 @@ import Navbar from "../components/Navbar";
 import { ArrowRight } from "lucide-react";
 import CoreExpertise from "../components/CoreExpertise";
 import IndustriesSection from "@/components/IndustriesSection";
-import WhyChoose from "@/components/WhyChoose";
 import EngineeringProcess from "../components/EngineeringProcess";
 import FinalCTA from "../components/FinalCTA";
 import { motion, AnimatePresence } from "framer-motion";
-import IndustriesWeWork from "../components/IndustriesWeWork";
 import Contactdetails from "@/components/Contactdetails";
+
+const showcaseImages = [
+    "/contents/0265.jpg.jpeg",
+    "/contents/studio light.png",
+    "/contents/0263.jpg.jpeg",
+    "/contents/defense studio.png",
+    "/contents/0269.jpg.jpeg",
+    "/contents/right studio light.png",
+    "/contents/0260.jpg.jpeg",
+    "/contents/0273.jpg.jpeg",
+    "/contents/0264.jpg.jpeg",
+    "/contents/0268.jpg.jpeg",
+];
+
+const shuffleImages = (images) => {
+    const shuffled = [...images];
+
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+
+    return shuffled;
+};
 
 export default function Home() {
     const [loaderFinished, setLoaderFinished] = useState(true);
     const [isFirstVisit, setIsFirstVisit] = useState(false);
+    const [orderedShowcaseImages, setOrderedShowcaseImages] = useState(showcaseImages);
+
+    useEffect(() => {
+        setOrderedShowcaseImages(shuffleImages(showcaseImages));
+    }, []);
 
     useEffect(() => {
         const hasVisited = sessionStorage.getItem("techliar_has_visited");
@@ -173,7 +200,7 @@ export default function Home() {
                             initial={{ opacity: 0, y: 25 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, delay: getDelay(0.65), ease: [0.16, 1, 0.3, 1] }}
-                            className="text-[clamp(45px,5.5vw,76px)] font-medium leading-[1.02] tracking-[-0.04em] text-white"
+                            className="text-[clamp(38px,9vw,50px)] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-[clamp(45px,5.5vw,76px)]"
                         >
 
                             Engineering Innovation
@@ -244,14 +271,14 @@ export default function Home() {
             <section className="relative overflow-hidden bg-white">
 
                 {/* Intro content */}
-                <div className="mx-auto flex min-h-[420px] items-center justify-center px-6 py-28 md:min-h-[520px] md:py-36">
+                <div className="mx-auto flex min-h-[320px] items-center justify-center px-6 py-14 sm:min-h-[420px] sm:py-28 md:min-h-[520px] md:py-36">
 
                     <motion.p
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                        className="max-w-[1040px] text-center text-[32px] font-medium leading-[1.15] tracking-[-0.035em] text-[#111111] sm:text-[42px] md:text-[54px]"
+                        className="max-w-[1040px] text-center text-[26px] font-medium leading-[1.12] tracking-[-0.035em] text-[#111111] sm:text-[42px] sm:leading-[1.15] md:text-[54px]"
                     >
 
                         Building the future
@@ -260,11 +287,11 @@ export default function Home() {
                         <motion.span
                             whileHover={{ scale: 1.08 }}
                             transition={{ duration: 0.3 }}
-                            className="mx-2 inline-flex h-[38px] w-[90px] translate-y-[4px] overflow-hidden rounded-full bg-gradient-to-r from-[#0274F5] via-[#6FA9F5] to-[#E8F2FF] align-middle sm:h-[48px] sm:w-[110px] md:h-[58px] md:w-[130px]"
+                            className="mx-1.5 inline-flex h-[30px] w-[72px] translate-y-[3px] overflow-hidden rounded-full bg-gradient-to-r from-[#0274F5] via-[#6FA9F5] to-[#E8F2FF] align-middle sm:mx-2 sm:h-[48px] sm:w-[110px] sm:translate-y-[4px] md:h-[58px] md:w-[130px]"
                         >
 
                             <img
-                                src="/images/hero.png"
+                                src="/contents/0269.jpg.jpeg"
                                 alt=""
                                 className="h-full w-full object-cover"
                             />
@@ -285,11 +312,11 @@ export default function Home() {
                         <motion.span
                             whileHover={{ scale: 1.08 }}
                             transition={{ duration: 0.3 }}
-                            className="mx-2 inline-flex h-[38px] w-[90px] translate-y-[4px] overflow-hidden rounded-full bg-gradient-to-r from-[#0274F5] via-[#6FA9F5] to-[#E8F2FF] align-middle sm:h-[48px] sm:w-[110px] md:h-[58px] md:w-[130px]"
+                            className="mx-1.5 inline-flex h-[30px] w-[72px] translate-y-[3px] overflow-hidden rounded-full bg-gradient-to-r from-[#0274F5] via-[#6FA9F5] to-[#E8F2FF] align-middle sm:mx-2 sm:h-[48px] sm:w-[110px] sm:translate-y-[4px] md:h-[58px] md:w-[130px]"
                         >
 
                             <img
-                                src="/images/hero.png"
+                                src="/contents/0265.jpg.jpeg"
                                 alt=""
                                 className="h-full w-full object-cover"
                             />
@@ -306,10 +333,10 @@ export default function Home() {
 
             {/* ================= WHY US / SHOWCASE ================= */}
 
-            <section className="overflow-hidden bg-white py-24 md:py-32">
+            <section className="overflow-hidden bg-white py-14 sm:py-24 md:py-32">
 
                 {/* TEXT CONTENT */}
-                <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 items-start md:grid-cols-[1fr_1.2fr] md:gap-16">
+                <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-6 items-start sm:gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
 
                     {/* LEFT */}
                     <motion.div
@@ -319,12 +346,12 @@ export default function Home() {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
 
-                        <div className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                        <div className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-6">
                             <span className="text-[#0274F5]">◇</span>
                             <span>Why Us?</span>
                         </div>
 
-                        <h2 className="max-w-[540px] text-[42px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
+                        <h2 className="max-w-[540px] text-[34px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
                             Engineering Ideas.
                             <br />
                             Delivering Impact.
@@ -342,7 +369,7 @@ export default function Home() {
                         className="max-w-[720px] md:pt-14"
                     >
 
-                        <p className="text-lg leading-[1.65] text-[#45494D] sm:text-xl md:text-[22px]">
+                        <p className="text-base leading-[1.65] text-[#45494D] sm:text-xl md:text-[22px]">
                             Welcome to Techliar, your engineering and technology partner,
                             dedicated to transforming complex challenges into practical
                             solutions. With experience across engineering, automation,
@@ -363,103 +390,17 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative mt-14 w-full overflow-hidden"
+                    className="relative mt-10 w-full overflow-hidden sm:mt-14"
                 >
 
                     <div className="techliar-marquee cursor-pointer">
-
-                        {/* FIRST SET */}
                         <div className="techliar-marquee-track">
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-
-                            {/* DUPLICATE SET FOR INFINITE LOOP */}
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
+                            {[...orderedShowcaseImages, ...orderedShowcaseImages].map((src, index) => (
+                                <div className="techliar-image-card" key={`${src}-${index}`}>
+                                    <img src={src} alt={`Techliar engineering showcase ${index + 1}`} />
+                                </div>
+                            ))}
                         </div>
-
                     </div>
 
                 </motion.div>
@@ -470,11 +411,7 @@ export default function Home() {
 
             <IndustriesSection />
 
-            <IndustriesWeWork />
-
             <EngineeringProcess />
-
-            <WhyChoose />
 
             <Contactdetails />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Diamond, ArrowUpRight, Car, Sprout, Shield } from "lucide-react";
@@ -34,23 +34,76 @@ const projects = [
 
 export default function RecentProjects() {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [hasManualSelection, setHasManualSelection] = useState(false);
+    const tabRefs = useRef([]);
+    const tabListRef = useRef(null);
 
     useEffect(() => {
+        if (hasManualSelection) {
+            return undefined;
+        }
+
         const interval = setInterval(() => {
             setActiveIndex((current) => (current + 1) % projects.length);
         }, 4000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [hasManualSelection]);
+
+    const centerTab = (index) => {
+        const tabList = tabListRef.current;
+        const tab = tabRefs.current[index];
+
+        if (!tabList || !tab) {
+            return;
+        }
+
+        const tabListRect = tabList.getBoundingClientRect();
+        const tabRect = tab.getBoundingClientRect();
+        const targetLeft = tabList.scrollLeft
+            + tabRect.left
+            - tabListRect.left
+            - (tabList.clientWidth - tab.clientWidth) / 2;
+        const maxLeft = tabList.scrollWidth - tabList.clientWidth;
+
+        tabList.scrollTo({
+            left: Math.max(0, Math.min(targetLeft, maxLeft)),
+            behavior: "smooth",
+        });
+    };
 
     const handleTabClick = (index) => {
+        setHasManualSelection(true);
         setActiveIndex(index);
+        centerTab(index);
+    };
+
+    const handleTabKeyDown = (event, index) => {
+        let nextIndex;
+
+        if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % projects.length;
+        } else if (event.key === "ArrowLeft") {
+            nextIndex = (index - 1 + projects.length) % projects.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = projects.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+        setHasManualSelection(true);
+        setActiveIndex(nextIndex);
+        tabRefs.current[nextIndex]?.focus({ preventScroll: true });
+        centerTab(nextIndex);
     };
 
     const activeProject = projects[activeIndex];
 
     return (
-        <section className="bg-white px-6 py-24 md:px-10 lg:py-32">
+        <section className="bg-white px-6 py-14 sm:py-24 md:px-10 lg:py-32">
 
             <div className="mx-auto max-w-[1280px]">
 
@@ -67,12 +120,12 @@ export default function RecentProjects() {
                         duration: 0.8,
                         ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="mb-12 flex flex-col items-center text-center"
+                    className="mb-8 flex flex-col items-center text-center sm:mb-12"
                 >
 
                     {/* EYEBROW */}
 
-                    <div className="mb-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                    <div className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-4">
 
                         <Diamond
                             size={14}
@@ -89,7 +142,7 @@ export default function RecentProjects() {
 
                     {/* HEADING */}
 
-                    <h2 className="text-[42px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
+                    <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
                         Our Recent Projects
                     </h2>
 
@@ -98,9 +151,15 @@ export default function RecentProjects() {
 
                 {/* ================= PROJECT TABS ================= */}
 
-                <div className="mb-10 flex justify-center w-full px-2 sm:px-0">
+                <div className="mb-7 flex justify-center w-full px-2 sm:mb-10 sm:px-0">
 
-                    <div className="w-full max-w-[380px] sm:max-w-none sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-1.5 rounded-[28px] sm:rounded-full bg-[#F3F2EE] p-2 border border-black/5 shadow-inner">
+                    <div
+                        role="tablist"
+                        aria-label="Recent projects"
+                        aria-orientation="horizontal"
+                        ref={tabListRef}
+                        className="recent-project-tabs flex w-full max-w-[380px] items-center justify-start gap-1.5 overflow-x-auto rounded-full border border-black/5 bg-[#F3F2EE] p-1.5 shadow-inner sm:w-auto sm:max-w-none sm:justify-center sm:overflow-visible sm:p-2"
+                    >
 
                         {projects.map((project, index) => {
 
@@ -111,11 +170,21 @@ export default function RecentProjects() {
                                 <button
                                     key={project.id}
                                     type="button"
+                                    id={`recent-project-tab-${project.id}`}
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    aria-controls="recent-project-panel"
+                                    tabIndex={isActive ? 0 : -1}
+                                    ref={(element) => {
+                                        tabRefs.current[index] = element;
+                                    }}
                                     onClick={() => handleTabClick(index)}
+                                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                                    onFocus={() => setHasManualSelection(true)}
                                     className={`
-                                        relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full
-                                        px-6 py-3.5 text-sm font-medium
-                                        transition-colors duration-300
+                                        relative flex w-auto shrink-0 items-center justify-center gap-2 rounded-full
+                                        px-3 py-2.5 text-[13px] font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0274F5] focus-visible:ring-offset-2
+                                        sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm
                                         ${isActive
                                             ? "text-[#111111]"
                                             : "text-[#666B70] hover:text-[#111111]"
@@ -152,7 +221,7 @@ export default function RecentProjects() {
                                             `}
                                         />
 
-                                        <span className="whitespace-nowrap font-medium text-sm sm:text-base">
+                                        <span className="whitespace-nowrap font-medium text-[13px] sm:text-base">
                                             {project.title}
                                         </span>
 
@@ -186,7 +255,10 @@ export default function RecentProjects() {
                         duration: 0.8,
                         ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="relative h-[380px] overflow-hidden rounded-[20px] bg-[#EAF1F7] sm:h-[460px] md:h-[540px]"
+                    id="recent-project-panel"
+                    role="tabpanel"
+                    aria-labelledby={`recent-project-tab-${activeProject.id}`}
+                    className="relative h-[280px] overflow-hidden rounded-[20px] bg-[#EAF1F7] sm:h-[460px] md:h-[540px]"
                 >
 
                     <AnimatePresence mode="wait">
@@ -238,7 +310,7 @@ export default function RecentProjects() {
                             duration: 0.5,
                             delay: 0.15,
                         }}
-                        className="absolute bottom-6 left-6 right-6 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8"
+                        className="absolute bottom-4 left-4 right-4 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8"
                     >
 
                         <div>
@@ -247,7 +319,7 @@ export default function RecentProjects() {
                                 Project {activeProject.id}
                             </span>
 
-                            <h3 className="mt-1 text-[28px] font-medium tracking-[-0.035em] text-white sm:text-[34px] md:text-[40px]">
+                            <h3 className="mt-1 text-[24px] font-medium tracking-[-0.035em] text-white sm:text-[34px] md:text-[40px]">
                                 {activeProject.title}
                             </h3>
 
@@ -258,7 +330,7 @@ export default function RecentProjects() {
 
                         <Link
                             href={`/projects/${activeProject.slug}`}
-                            className="group flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-all duration-300 hover:scale-110 hover:bg-[#0274F5] hover:text-white"
+                            className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-all duration-300 hover:scale-110 hover:bg-[#0274F5] hover:text-white sm:h-12 sm:w-12"
                             aria-label={`View ${activeProject.title}`}
                         >
                             <ArrowUpRight

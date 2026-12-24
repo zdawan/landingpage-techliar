@@ -15,7 +15,7 @@ const features = [
         title: "Product Development",
         description:
             "Connect your AI with the tools you already use every day to keep data aligned and workflows seamless, from concept through to a shipped product.",
-        image: "/images/hero.png",
+        image: "/contents/product development.png",
         bg: "#F3F8FE",
         deliver: [
             "Product Strategy & Planning",
@@ -27,26 +27,11 @@ const features = [
     },
     {
         number: "02",
-        title: "Automation Solutions",
+        title: "Automotive Solutions",
         description:
-            "Design intelligent automation systems that simplify processes, improve efficiency, and create reliable, repeatable workflows.",
-        image: "/images/hero.png",
+            "Develop practical automotive solutions that combine mechanical, electrical and intelligent systems into one reliable platform.",
+        image: "/contents/mechnical enginerring.png",
         bg: "#F7F5FC",
-        deliver: [
-            "Process Automation",
-            "Industrial Automation",
-            "Robotic Integration",
-            "PLC & Control Systems",
-            "Workflow Optimization",
-        ],
-    },
-    {
-        number: "03",
-        title: "Vehicle Engineering",
-        description:
-            "Develop practical vehicle engineering solutions that combine mechanical, electrical and intelligent systems into one reliable platform.",
-        image: "/images/hero.png",
-        bg: "#F3F8F6",
         deliver: [
             "Vehicle Architecture",
             "Mechanical Engineering",
@@ -56,11 +41,11 @@ const features = [
         ],
     },
     {
-        number: "04",
+        number: "03",
         title: "Special Projects",
         description:
             "Take on complex, one-off engineering challenges with a dedicated team built to move fast without cutting corners.",
-        image: "/images/hero.png",
+        image: "/contents/prototyping.png",
         bg: "#F8F5F2",
         deliver: [
             "Rapid Prototyping",
@@ -77,7 +62,7 @@ const features = [
 
 export default function PowerfulFeatures() {
     return (
-        <section className="bg-white px-4 py-20 sm:px-6 md:px-10 lg:py-28">
+        <section className="bg-white px-4 py-12 sm:px-6 sm:py-20 md:px-10 lg:py-28">
             <div className="mx-auto max-w-[1280px]">
 
                 {/* ================= HEADER ================= */}
@@ -87,7 +72,7 @@ export default function PowerfulFeatures() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-80px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="mb-14 flex flex-col items-center text-center sm:mb-16 lg:mb-20"
+                    className="mb-8 flex flex-col items-center text-center sm:mb-16 lg:mb-20"
                 >
 
                     <div className="mb-3.5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:text-sm">
@@ -148,7 +133,7 @@ function StickyFeatureCard({ item, index, total }) {
     return (
         <div
             ref={cardRef}
-            className={`sticky mx-auto w-full max-w-[1180px] ${isLast ? "mb-0" : "mb-20 sm:mb-28 lg:mb-36"}`}
+            className={`sticky mx-auto w-full max-w-[1180px] ${isLast ? "mb-0" : "mb-10 sm:mb-28 lg:mb-36"}`}
             style={{
                 top: `${topOffset}px`,
                 zIndex: index + 1,
@@ -161,7 +146,7 @@ function StickyFeatureCard({ item, index, total }) {
             >
                 <div
                     style={{ backgroundColor: item.bg }}
-                    className="relative flex min-h-[480px] w-full flex-col overflow-hidden rounded-[28px] border border-black/[0.045] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.06)] sm:min-h-[520px] sm:p-9 lg:min-h-[550px] lg:p-12"
+                    className="relative flex min-h-[400px] w-full flex-col overflow-hidden rounded-[28px] border border-black/[0.045] p-4 shadow-[0_20px_70px_rgba(0,0,0,0.06)] sm:min-h-[520px] sm:p-9 lg:min-h-[550px] lg:p-12"
                 >
 
                     {/* DIMMING OVERLAY FOR STACKED BEHIND CARDS */}
@@ -173,7 +158,7 @@ function StickyFeatureCard({ item, index, total }) {
 
                     {/* CARD CONTENT GRID */}
 
-                    <div className="grid h-full flex-1 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                    <div className="grid h-full flex-1 grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-14">
 
                         {/* TEXT COLUMN */}
 
@@ -186,31 +171,31 @@ function StickyFeatureCard({ item, index, total }) {
                                 {item.number}
                             </span>
 
-                            <h3 className="mt-3 max-w-[460px] text-2xl font-medium leading-[1.15] tracking-[-0.03em] text-[#111111] sm:text-[30px] md:text-[34px] lg:text-[36px]">
+                            <h3 className="mt-2 max-w-[460px] text-[22px] font-medium leading-[1.15] tracking-[-0.03em] text-[#111111] sm:mt-3 sm:text-[30px] md:text-[34px] lg:text-[36px]">
                                 {item.title}
                             </h3>
 
-                            <p className="mt-4 max-w-[460px] text-base leading-[1.65] text-[#55595E] sm:text-lg">
+                            <p className="mt-3 max-w-[460px] text-sm leading-[1.55] text-[#55595E] sm:mt-4 sm:text-lg sm:leading-[1.65]">
                                 {item.description}
                             </p>
 
                             {/* DIVIDER */}
 
-                            <div className="mt-6 mb-4 h-px w-full max-w-[460px] bg-black/[0.08]" />
+                            <div className="mt-4 mb-3 h-px w-full max-w-[460px] bg-black/[0.08] sm:mt-6 sm:mb-4" />
 
                             {/* WHAT WE DELIVER */}
 
                             <div className="max-w-[460px]">
 
-                                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-[#0274F5] sm:text-sm">
+                                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-[#0274F5] sm:mb-3 sm:text-sm">
                                     What We Deliver
                                 </span>
 
-                                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
                                     {item.deliver.map((point) => (
                                         <div
                                             key={point}
-                                            className="flex items-center gap-2.5 text-sm font-normal text-[#55595E] sm:text-[15px]"
+                                            className="flex items-center gap-2 text-[12px] font-normal text-[#55595E] sm:gap-2.5 sm:text-[15px]"
                                         >
                                             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0274F5]" />
                                             <span>{point}</span>
@@ -228,7 +213,7 @@ function StickyFeatureCard({ item, index, total }) {
                             className={`flex items-center justify-center ${isReversed ? "lg:order-1" : "lg:order-2"
                                 }`}
                         >
-                            <div className="group relative aspect-[4/3] w-full max-h-[340px] overflow-hidden rounded-[18px] border border-black/5 bg-white/60 shadow-sm sm:max-h-[380px]">
+                            <div className="group relative aspect-[4/3] w-full max-h-[150px] overflow-hidden rounded-[18px] border border-black/5 bg-white/60 shadow-sm sm:max-h-[380px]">
                                 <img
                                     src={item.image}
                                     alt={item.title}
@@ -241,7 +226,7 @@ function StickyFeatureCard({ item, index, total }) {
 
                     {/* WATERMARK NUMBER */}
 
-                    <span className="pointer-events-none absolute bottom-[-20px] right-6 select-none text-[130px] font-medium leading-none tracking-[-0.08em] text-[#0274F5]/[0.035] sm:right-8 sm:text-[180px] lg:text-[200px]">
+                    <span className="pointer-events-none absolute bottom-[-20px] right-4 select-none text-[80px] font-medium leading-none tracking-[-0.08em] text-[#0274F5]/[0.035] sm:right-8 sm:text-[180px] lg:text-[200px]">
                         {item.number}
                     </span>
 

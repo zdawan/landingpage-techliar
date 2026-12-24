@@ -45,15 +45,15 @@ export default function EngineeringProcess() {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-        <section className="bg-white px-6 py-24 md:px-10 lg:py-32">
+        <section className="bg-white px-6 py-14 sm:py-24 md:px-10 lg:py-32">
 
             <div className="mx-auto max-w-[1280px]">
 
                 {/* HEADER */}
 
-                <div className="mb-14 flex flex-col items-center text-center">
+                <div className="mb-8 flex flex-col items-center text-center sm:mb-14">
 
-                    <div className="mb-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                    <div className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-4">
 
                         <Diamond
                             size={14}
@@ -67,7 +67,7 @@ export default function EngineeringProcess() {
 
                     </div>
 
-                    <h2 className="max-w-[640px] text-[42px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
+                    <h2 className="max-w-[640px] text-[32px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
                         A Proven Process. Reliable Result
                     </h2>
 
@@ -76,7 +76,7 @@ export default function EngineeringProcess() {
 
                 {/* MOBILE & TABLET (<1024px) VERTICAL CARDS */}
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:hidden">
 
                     {processSteps.map((step) => {
 
@@ -85,22 +85,22 @@ export default function EngineeringProcess() {
                         return (
                             <div
                                 key={step.number}
-                                className="flex flex-col justify-between min-h-[220px] rounded-2xl border border-[#E5E7EB] bg-[#F4F8FC] p-6 transition-all duration-300"
+                                className="flex flex-col justify-between min-h-[180px] sm:min-h-[220px] rounded-2xl border border-[#E5E7EB] bg-[#F4F8FC] p-4 sm:p-6 transition-all duration-300"
                             >
 
                                 <div>
 
                                     {/* ICON & NUMBER */}
 
-                                    <div className="mb-5 flex items-center justify-between">
+                                    <div className="mb-3 flex items-center justify-between sm:mb-5">
 
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0274F5]/10">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0274F5]/10 sm:h-12 sm:w-12">
 
-                                            <StepIcon className="h-6 w-6 text-[#0274F5]" strokeWidth={1.8} />
+                                            <StepIcon className="h-5 w-5 text-[#0274F5] sm:h-6 sm:w-6" strokeWidth={1.8} />
 
                                         </div>
 
-                                        <span className="text-3xl font-bold text-[#0274F5]">
+                                        <span className="text-2xl font-bold text-[#0274F5] sm:text-3xl">
                                             {step.number}
                                         </span>
 
@@ -109,14 +109,14 @@ export default function EngineeringProcess() {
 
                                     {/* TITLE */}
 
-                                    <h3 className="text-xl font-medium text-[#111111]">
+                                    <h3 className="text-lg font-medium text-[#111111] sm:text-xl">
                                         {step.title}
                                     </h3>
 
 
                                     {/* DESCRIPTION */}
 
-                                    <p className="mt-2 text-sm font-normal leading-[1.55] text-[#6B7075]">
+                                    <p className="mt-1.5 text-[13px] font-normal leading-[1.45] text-[#6B7075] sm:mt-2 sm:text-sm sm:leading-[1.55]">
                                         {step.description}
                                     </p>
 

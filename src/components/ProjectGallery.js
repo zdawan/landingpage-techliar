@@ -7,11 +7,11 @@ export default function ProjectGallery({ images = [], title = "Project Highlight
     if (!images || images.length === 0) return null;
 
     return (
-        <section className="bg-white px-6 py-20 md:px-10 lg:py-28">
+        <section className="bg-white px-6 py-12 sm:py-20 md:px-10 lg:py-28">
             <div className="mx-auto max-w-[1280px]">
                 {/* SECTION HEADER MATCHING ENGINEERING PROCESS STYLE */}
-                <div className="mb-14 flex flex-col items-center text-center">
-                    <div className="mb-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                <div className="mb-8 flex flex-col items-center text-center sm:mb-14">
+                    <div className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-4">
                         <Diamond
                             size={14}
                             strokeWidth={1.5}
@@ -20,13 +20,13 @@ export default function ProjectGallery({ images = [], title = "Project Highlight
                         <span>Project Gallery</span>
                     </div>
 
-                    <h2 className="max-w-[680px] text-[38px] sm:text-[46px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111]">
+                    <h2 className="max-w-[680px] text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[46px] md:text-[52px]">
                         Visual & Engineering Highlights
                     </h2>
                 </div>
 
                 {/* GRID GALLERY LAYOUT */}
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     {images.map((imgSrc, index) => {
                         const isFeatured = index === 0 && images.length >= 3;
 
@@ -43,8 +43,8 @@ export default function ProjectGallery({ images = [], title = "Project Highlight
                                 }}
                                 className={`group relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F4F8FC] shadow-sm transition-all duration-500 hover:shadow-xl hover:border-[#0274F5]/30 ${
                                     isFeatured
-                                        ? "sm:col-span-2 aspect-[16/9]"
-                                        : "aspect-[4/3]"
+                                        ? "aspect-[16/10] sm:col-span-2 sm:aspect-[16/9]"
+                                        : "aspect-[16/10] sm:aspect-[4/3]"
                                 }`}
                             >
                                 <img

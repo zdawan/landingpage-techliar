@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function FinalCTA() {
     return (
         <section
-            className="relative min-h-[900px] overflow-hidden bg-cover bg-center bg-no-repeat py-16 md:py-24"
+            className="relative min-h-[740px] overflow-hidden bg-cover bg-center bg-no-repeat py-12 sm:min-h-[900px] sm:py-16 md:py-24"
             style={{
                 backgroundImage:
                     "url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8df7d201-cd8f-49f5-bcf3-bf850449956a_1600w.webp')",
@@ -18,11 +18,11 @@ export default function FinalCTA() {
 
             {/* CTA CONTENT */}
 
-            <div className="relative z-10 flex min-h-[580px] flex-col items-center justify-center px-6 text-center">
+            <div className="relative z-10 flex min-h-[420px] flex-col items-center justify-center px-5 text-center sm:min-h-[580px] sm:px-6">
 
                 {/* EYEBROW */}
 
-                <div className="mb-5 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-white">
+                <div className="mb-4 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white sm:mb-5 sm:text-sm sm:tracking-[0.2em]">
                     <Diamond
                         size={14}
                         strokeWidth={1.5}
@@ -34,7 +34,7 @@ export default function FinalCTA() {
 
                 {/* HEADING */}
 
-                <h2 className="max-w-[800px] text-[48px] font-medium leading-[1.02] tracking-[-0.045em] text-white sm:text-[60px] md:text-[72px]">
+                <h2 className="max-w-[800px] text-[38px] font-medium leading-[1.02] tracking-[-0.045em] text-white sm:text-[60px] md:text-[72px]">
                     Let&apos;s Engineer
                     <br />
 
@@ -45,7 +45,7 @@ export default function FinalCTA() {
 
                 {/* DESCRIPTION */}
 
-                <p className="mt-6 max-w-[540px] text-base font-normal leading-[1.6] text-white/90 sm:text-lg">
+                <p className="mt-5 max-w-[540px] text-sm font-normal leading-[1.6] text-white/90 sm:mt-6 sm:text-lg">
                     Have an engineering challenge in mind?
                     Talk to our team and let&apos;s build a practical,
                     reliable solution together.
@@ -55,7 +55,7 @@ export default function FinalCTA() {
 
                 <a
                     href="/contact"
-                    className="group relative mt-10 inline-flex h-[66px] items-center rounded-full bg-[#0274F5] pl-8 pr-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.16)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.22)]"
+                    className="group relative mt-8 inline-flex h-[60px] items-center rounded-full bg-[#0274F5] pl-7 pr-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.16)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.22)] sm:mt-10 sm:h-[66px] sm:pl-8"
                 >
                     {/* LIQUID WHITE EXPANDING FILL */}
 
@@ -110,9 +110,9 @@ export default function FinalCTA() {
 
             {/* FOOTER CARD */}
 
-            <footer className="relative z-20 mx-auto mb-0 w-[90%] max-w-none rounded-[24px] bg-white px-8 py-14 shadow-[0_12px_60px_rgba(0,0,0,0.09)] sm:px-12 lg:px-16 lg:py-16">
+            <footer             className="relative z-20 mx-auto mb-0 w-[90%] max-w-none rounded-[24px] bg-white px-5 py-9 shadow-[0_12px_60px_rgba(0,0,0,0.09)] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
 
-                <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1.2fr_0.8fr_0.8fr] lg:gap-12">
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1.3fr_0.7fr_1.2fr_0.8fr_0.8fr] lg:gap-12">
 
                     {/* BRAND */}
 
@@ -157,10 +157,6 @@ export default function FinalCTA() {
                                 Solutions
                             </a>
 
-                            <a href="/industries" className="footer-link">
-                                Industries
-                            </a>
-
                             <a href="/contact" className="footer-link">
                                 Contact
                             </a>
@@ -189,14 +185,6 @@ export default function FinalCTA() {
 
                             <Link href="/projects/defense-vehicle" className="footer-link">
                                 Defense Mobility
-                            </Link>
-
-                            <Link href="/projects/embedded-iot" className="footer-link">
-                                Embedded Systems & IoT
-                            </Link>
-
-                            <Link href="/projects/3-wheeler-vehicle" className="footer-link">
-                                Electric Mobility & EV
                             </Link>
 
                         </div>
@@ -289,7 +277,7 @@ export default function FinalCTA() {
 
                 {/* BOTTOM BAR */}
 
-                <div className="mt-14 flex flex-col gap-4 border-t border-[#E5E5E5] pt-7 text-sm font-normal text-[#666B70] sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-8 flex flex-col gap-4 border-t border-[#E5E5E5] pt-5 text-sm font-normal text-[#666B70] sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:pt-7">
 
                     <p>
                         © 2026 Techliar. All rights reserved.

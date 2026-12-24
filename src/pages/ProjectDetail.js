@@ -222,22 +222,22 @@ export default function ProjectDetail() {
                 </div>
 
                 {/* HERO CONTENT CONTAINER */}
-                <div className="relative z-20 flex h-full w-full flex-col justify-between px-8 sm:px-14 md:px-20 pt-28 pb-16 mx-auto max-w-[1500px]">
+                <div className="relative z-20 mx-auto flex h-full w-full max-w-[1500px] flex-col justify-between px-5 pt-24 pb-12 sm:px-14 sm:pt-28 sm:pb-16 md:px-20">
 
                     {/* MIDDLE METADATA PLACEMENT (FLOATING LEFT & RIGHT EXACTLY AS SCREENSHOT) */}
-                    <div className="flex items-center justify-between w-full my-auto">
+                    <div                     className="flex w-full items-center justify-between gap-3 my-auto sm:gap-0">
                         {/* LEFT METADATA: LABEL & VALUE */}
                         <motion.div
                             key={`left-${selectedProject.id}`}
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
-                            className="flex items-center gap-12 sm:gap-24"
+                            className="flex items-center gap-2 sm:gap-24"
                         >
-                            <span className="text-sm sm:text-base font-normal text-white/80">
+                            <span className="text-xs font-normal text-white/80 sm:text-base">
                                 {selectedProject.statsLeft.label}
                             </span>
-                            <span className="text-sm sm:text-base font-semibold text-white">
+                            <span className="text-xs font-semibold text-white sm:text-base">
                                 {selectedProject.statsLeft.value}
                             </span>
                         </motion.div>
@@ -248,12 +248,12 @@ export default function ProjectDetail() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
-                            className="flex items-center gap-12 sm:gap-24"
+                            className="flex items-center gap-2 sm:gap-24"
                         >
-                            <span className="text-sm sm:text-base font-normal text-white/80">
+                            <span className="text-xs font-normal text-white/80 sm:text-base">
                                 {selectedProject.statsRight.label}
                             </span>
-                            <span className="text-sm sm:text-base font-semibold text-white">
+                            <span className="text-xs font-semibold text-white sm:text-base">
                                 {selectedProject.statsRight.value}
                             </span>
                         </motion.div>
@@ -268,7 +268,7 @@ export default function ProjectDetail() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7 }}
                         >
-                            <h1 className="text-[48px] sm:text-[64px] md:text-[76px] font-semibold leading-[1.0] tracking-[-0.03em] text-white">
+                            <h1 className="text-[36px] font-semibold leading-[1.0] tracking-[-0.03em] text-white sm:text-[64px] md:text-[76px]">
                                 {selectedProject.title}
                             </h1>
                         </motion.div>
@@ -302,7 +302,8 @@ export default function ProjectDetail() {
                 title={selectedProject.title}
             />
 
-            <EngineeringProcess />
+            {selectedProject.id !== "defense-vehicle" &&
+                selectedProject.id !== "industrial-automation" && <EngineeringProcess />}
 
             {/* ================= FOOTER AT BOTTOM ================= */}
             <FinalCTA />

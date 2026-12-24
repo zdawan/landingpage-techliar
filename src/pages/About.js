@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { ArrowRight, Diamond } from "lucide-react";
 import { motion } from "framer-motion";
@@ -9,13 +10,43 @@ import AboutStats from "@/components/AboutStats";
 import RecentProjects from "@/components/RecentProjects";
 import Contactdetails from "@/components/Contactdetails";
 
+const showcaseImages = [
+    "/contents/0265.jpg.jpeg",
+    "/contents/studio light.png",
+    "/contents/0263.jpg.jpeg",
+    "/contents/defense studio.png",
+    "/contents/0269.jpg.jpeg",
+    "/contents/right studio light.png",
+    "/contents/0260.jpg.jpeg",
+    "/contents/0273.jpg.jpeg",
+    "/contents/0264.jpg.jpeg",
+    "/contents/0268.jpg.jpeg",
+];
+
+const shuffleImages = (images) => {
+    const shuffled = [...images];
+
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+
+    return shuffled;
+};
+
 export default function About() {
+    const [orderedShowcaseImages, setOrderedShowcaseImages] = useState(showcaseImages);
+
+    useEffect(() => {
+        setOrderedShowcaseImages(shuffleImages(showcaseImages));
+    }, []);
+
     return (
         <main className="bg-white overflow-hidden">
 
             {/* ================= ABOUT HERO ================= */}
 
-            <section className="relative min-h-[720px] overflow-hidden">
+            <section className="relative min-h-[660px] overflow-hidden sm:min-h-[720px]">
 
                 {/* ================= BACKGROUND ================= */}
 
@@ -46,7 +77,7 @@ export default function About() {
 
                 {/* ================= HERO CONTENT ================= */}
 
-                <div className="relative z-20 flex min-h-[720px] items-center justify-center px-6 pt-20 text-center">
+                <div className="relative z-20 flex min-h-[660px] items-center justify-center px-6 pt-16 text-center sm:min-h-[720px] sm:pt-20">
 
                     <motion.div
                         initial={{ opacity: 0, y: 35 }}
@@ -69,7 +100,7 @@ export default function About() {
                                 delay: 0.35,
                                 ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/85"
+                            className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/85 sm:mb-6"
                         >
                             <Diamond
                                 size={13}
@@ -93,7 +124,7 @@ export default function About() {
                                 delay: 0.45,
                                 ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="text-[clamp(48px,6vw,78px)] font-medium leading-[1.02] tracking-[-0.05em] text-white"
+                            className="text-[clamp(38px,10vw,50px)] font-medium leading-[1.02] tracking-[-0.05em] text-white sm:text-[clamp(48px,6vw,78px)]"
                         >
                             Engineering Tomorrow&apos;s
 
@@ -116,7 +147,7 @@ export default function About() {
                                 ease: [0.16, 1, 0.3, 1],
                             }}
                             href="/contact"
-                            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/10 py-2 pl-6 pr-2 text-sm font-medium text-white shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/70 hover:bg-white/20"
+                            className="group mt-6 inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/10 py-2 pl-6 pr-2 text-sm font-medium text-white shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/70 hover:bg-white/20 sm:mt-8"
                         >
 
                             <span className="text-white" style={{ color: "#ffffff" }}>
@@ -171,10 +202,10 @@ export default function About() {
 
             {/* ================= WHY US / SHOWCASE ================= */}
 
-            <section className="overflow-hidden bg-white py-24 md:py-32">
+            <section className="overflow-hidden bg-white py-14 sm:py-24 md:py-32">
 
                 {/* TEXT CONTENT */}
-                <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 items-start md:grid-cols-[1fr_1.2fr] md:gap-16">
+                <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-6 items-start sm:gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
 
                     {/* LEFT */}
                     <motion.div
@@ -184,12 +215,12 @@ export default function About() {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
 
-                        <div className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075]">
+                        <div className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B7075] sm:mb-6">
                             <span className="text-[#0274F5]">◇</span>
                             <span>Why Us?</span>
                         </div>
 
-                        <h2 className="max-w-[540px] text-[42px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
+                        <h2 className="max-w-[540px] text-[34px] font-medium leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[50px] md:text-[56px]">
                             Engineering Ideas.
                             <br />
                             Delivering Impact.
@@ -207,7 +238,7 @@ export default function About() {
                         className="max-w-[720px] md:pt-14"
                     >
 
-                        <p className="text-lg leading-[1.65] text-[#45494D] sm:text-xl md:text-[22px]">
+                        <p className="text-base leading-[1.65] text-[#45494D] sm:text-xl md:text-[22px]">
                             Welcome to Techliar, your engineering and technology partner,
                             dedicated to transforming complex challenges into practical
                             solutions. With experience across engineering, automation,
@@ -228,103 +259,17 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative mt-14 w-full overflow-hidden"
+                    className="relative mt-10 w-full overflow-hidden sm:mt-14"
                 >
 
                     <div className="techliar-marquee cursor-pointer">
-
-                        {/* FIRST SET */}
                         <div className="techliar-marquee-track">
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-
-                            {/* DUPLICATE SET FOR INFINITE LOOP */}
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
-                            <div className="techliar-image-card">
-                                <img
-                                    src="/images/hero.png"
-                                    alt="Techliar engineering"
-                                />
-                            </div>
-
+                            {[...orderedShowcaseImages, ...orderedShowcaseImages].map((src, index) => (
+                                <div className="techliar-image-card" key={`${src}-${index}`}>
+                                    <img src={src} alt={`Techliar engineering showcase ${index + 1}`} />
+                                </div>
+                            ))}
                         </div>
-
                     </div>
 
                 </motion.div>

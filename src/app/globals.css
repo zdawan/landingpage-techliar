@@ -150,3 +150,14 @@ button {
   }
 
 }
+
+@media (max-width: 639px) {
+  .recent-project-tabs {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .recent-project-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
