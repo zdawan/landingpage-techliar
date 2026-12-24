@@ -22,7 +22,7 @@ const expertiseItems = [
         title: "Automotive Engineering",
         description:
             "Develop practical automotive solutions that bring mechanical and electrical systems together for real-world use.",
-        image: "/contents/0264.jpg.jpeg",
+        image: "/contents/mechnical enginerring.png",
         fit: "cover",
     },
 ];
