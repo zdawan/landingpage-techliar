@@ -25,9 +25,9 @@ const projects = [
     {
         id: "03",
         slug: "defense-vehicle",
-        title: "Defense Vehicle",
+        title: "Automotive Projects",
         description: "Building innovative solutions for advanced mobility.",
-        image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1600&auto=format&fit=crop&q=80",
+        image: "/contents/0264.jpg.jpeg",
         icon: Shield,
     },
 ];

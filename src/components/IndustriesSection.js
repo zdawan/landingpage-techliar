@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { Diamond } from "lucide-react";
+import { ArrowLeft, ArrowRight, Diamond } from "lucide-react";
 
 const industries = [
     {
@@ -77,12 +77,16 @@ export default function IndustriesSection() {
             return undefined;
         }
 
-        const timer = setInterval(() => {
+        const timer = setTimeout(() => {
             setActiveIndex((current) => (current + 1) % industries.length);
         }, 3600);
 
-        return () => clearInterval(timer);
-    }, [shouldReduceMotion]);
+        return () => clearTimeout(timer);
+    }, [activeIndex, shouldReduceMotion]);
+
+    const showIndustry = (index) => {
+        setActiveIndex((index + industries.length) % industries.length);
+    };
 
     return (
         <section className="bg-white px-6 py-14 sm:py-24 md:px-10 lg:py-28">
@@ -115,35 +119,75 @@ export default function IndustriesSection() {
 
                 {/* INDUSTRY CARDS */}
 
-                <div className="relative mx-auto h-[260px] w-full sm:hidden" aria-label="Industries we serve">
-                    {industries.map((industry, index) => {
-                        const stackIndex = (index - activeIndex + industries.length) % industries.length;
-                        const isActive = stackIndex === 0;
+                <div className="mx-auto w-full sm:hidden" role="group" aria-label="Industries we serve">
+                    <div className="relative h-[260px] w-full">
+                        {industries.map((industry, index) => {
+                            const stackIndex = (index - activeIndex + industries.length) % industries.length;
+                            const isActive = stackIndex === 0;
 
-                        return (
-                            <motion.div
-                                key={industry.number}
-                                initial={false}
-                                animate={{
-                                    x: stackIndex * 2,
-                                    y: stackIndex * 9,
-                                    scale: 1 - stackIndex * 0.035,
-                                    rotate: stackIndex === 0 ? 0 : stackIndex % 2 === 0 ? -0.7 : 0.7,
-                                    zIndex: industries.length - stackIndex,
-                                    opacity: stackIndex === industries.length - 1 ? 0.85 : 1,
-                                }}
-                                transition={{
-                                    duration: shouldReduceMotion ? 0 : 0.75,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
-                                className="absolute inset-x-0 top-0 h-[230px]"
-                                aria-hidden={!isActive}
-                                style={{ pointerEvents: isActive ? "auto" : "none" }}
-                            >
-                                <IndustryCard industry={industry} tabIndex={isActive ? 0 : -1} />
-                            </motion.div>
-                        );
-                    })}
+                            return (
+                                <motion.div
+                                    key={industry.number}
+                                    initial={false}
+                                    animate={{
+                                        x: stackIndex * 3,
+                                        y: stackIndex * 9,
+                                        scale: 1 - stackIndex * 0.035,
+                                        rotate: stackIndex === 0 ? 0 : stackIndex % 2 === 0 ? -1.2 : 1.2,
+                                        zIndex: industries.length - stackIndex,
+                                        opacity: stackIndex === industries.length - 1 ? 0.88 : 1,
+                                    }}
+                                    transition={
+                                        shouldReduceMotion
+                                            ? { duration: 0 }
+                                            : { type: "spring", stiffness: 190, damping: 25, mass: 0.85 }
+                                    }
+                                    className="absolute inset-x-0 top-0 h-[230px] origin-top"
+                                    aria-hidden={!isActive}
+                                    style={{ pointerEvents: isActive ? "auto" : "none" }}
+                                >
+                                    <IndustryCard industry={industry} tabIndex={isActive ? 0 : -1} />
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-center gap-5">
+                        <button
+                            type="button"
+                            onClick={() => showIndustry(activeIndex - 1)}
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E4E8] text-[#41464B] transition-colors hover:border-[#0274F5] hover:text-[#0274F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0274F5] focus-visible:ring-offset-2"
+                            aria-label="Previous industry"
+                        >
+                            <ArrowLeft size={18} />
+                        </button>
+
+                        <div className="flex items-center gap-2" role="group" aria-label="Choose industry">
+                            {industries.map((industry, index) => (
+                                <button
+                                    key={industry.number}
+                                    type="button"
+                                    onClick={() => showIndustry(index)}
+                                    className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0274F5] focus-visible:ring-offset-2 ${
+                                        index === activeIndex
+                                            ? "w-6 bg-[#0274F5]"
+                                            : "w-2 bg-[#C9CDD1] hover:bg-[#8E959B]"
+                                    }`}
+                                    aria-label={`Show ${industry.title} industry, ${index + 1} of ${industries.length}`}
+                                    aria-current={index === activeIndex ? "true" : undefined}
+                                />
+                            ))}
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => showIndustry(activeIndex + 1)}
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E4E8] text-[#41464B] transition-colors hover:border-[#0274F5] hover:text-[#0274F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0274F5] focus-visible:ring-offset-2"
+                            aria-label="Next industry"
+                        >
+                            <ArrowRight size={18} />
+                        </button>
+                    </div>
                 </div>
 
                 <div className="mx-auto hidden w-full max-w-[1280px] grid-cols-2 gap-6 sm:grid lg:grid-cols-4">

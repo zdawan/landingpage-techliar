@@ -180,11 +180,11 @@ export default function FinalCTA() {
                             </Link>
 
                             <Link href="/projects/industrial-automation" className="footer-link">
-                                Industrial Automation
+                                Monitoring Systems
                             </Link>
 
                             <Link href="/projects/defense-vehicle" className="footer-link">
-                                Defense Mobility
+                                Automotive Projects
                             </Link>
 
                         </div>

@@ -5,7 +5,6 @@ import Navbar from "../components/Navbar";
 import { ArrowRight } from "lucide-react";
 import CoreExpertise from "../components/CoreExpertise";
 import IndustriesSection from "@/components/IndustriesSection";
-import EngineeringProcess from "../components/EngineeringProcess";
 import FinalCTA from "../components/FinalCTA";
 import { motion, AnimatePresence } from "framer-motion";
 import Contactdetails from "@/components/Contactdetails";
@@ -410,8 +409,6 @@ export default function Home() {
             <CoreExpertise />
 
             <IndustriesSection />
-
-            <EngineeringProcess />
 
             <Contactdetails />
 
