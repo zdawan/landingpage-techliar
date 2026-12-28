@@ -28,9 +28,9 @@ const industries = [
   },
   {
     number: "04",
-    title: "Manufacturing",
-    description: "Automation and monitoring to reduce downtime.",
-    icon: "/images/industries/manuf.svg",
+    title: "Robotics & Automation",
+    description: "Robotic and automated systems that speed up repetitive work.",
+    icon: "/images/industries/robot-arm.svg",
   },
 ];
 
