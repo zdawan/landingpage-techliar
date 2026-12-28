@@ -5,27 +5,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Diamond } from "lucide-react";
 
 const expertiseItems = [
-    {
-        number: "01",
-        title: "Product Development",
-        description:
-            "Connect your AI with the tools you already use every day to keep data aligned and workflows seamlessly.",
-        image: "/contents/product development.png",
-    },
-    {
-        number: "02",
-        title: "Automation Solutions",
-        description:
-            "Design intelligent automation systems that simplify processes, improve efficiency, create reliable workflows.",
-        image: "/contents/automation.png",
-    },
-    {
-        number: "03",
-        title: "Automotive Engineering",
-        description:
-            "Develop practical automotive solutions that bring mechanical and electrical systems together for real-world use.",
-        image: "/contents/mechnical enginerring.png",
-    },
+  {
+    number: "01",
+    title: "Product Development",
+    description:
+      "From concept and CAD to analysis, prototype and production-ready design.",
+    image: "/contents/product development.png",
+  },
+  {
+    number: "02",
+    title: "Automation Solutions",
+    description:
+      "Control and monitoring systems that cut manual work and show what your machines are doing.",
+    image: "/contents/automation.png",
+  },
+  {
+    number: "03",
+    title: "Automotive Engineering",
+    description:
+      "Mechanical and electrical design for vehicles and vehicle subsystems.",
+    image: "/contents/mechnical enginerring.png",
+  },
 ];
 
 export default function CoreExpertise() {

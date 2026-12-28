@@ -175,15 +175,15 @@ export default function FinalCTA() {
 
                         <div className="grid grid-cols-1 gap-3.5">
 
-                            <Link href="/projects/coconut-harvester" className="footer-link">
+                            <Link href="/projects/automotive-projects" className="footer-link">
                                 Product R&D & CAE
                             </Link>
 
-                            <Link href="/projects/industrial-automation" className="footer-link">
+                            <Link href="/projects/automotive-projects" className="footer-link">
                                 Monitoring Systems
                             </Link>
 
-                            <Link href="/projects/defense-vehicle" className="footer-link">
+                            <Link href="/projects/automotive-projects" className="footer-link">
                                 Automotive Projects
                             </Link>
 

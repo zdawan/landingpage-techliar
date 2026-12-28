@@ -22,25 +22,10 @@ const showcaseImages = [
     "/contents/0268.jpg.jpeg",
 ];
 
-const shuffleImages = (images) => {
-    const shuffled = [...images];
-
-    for (let index = shuffled.length - 1; index > 0; index -= 1) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-    }
-
-    return shuffled;
-};
-
 export default function Home() {
     const [loaderFinished, setLoaderFinished] = useState(true);
     const [isFirstVisit, setIsFirstVisit] = useState(false);
-    const [orderedShowcaseImages, setOrderedShowcaseImages] = useState(showcaseImages);
-
-    useEffect(() => {
-        setOrderedShowcaseImages(shuffleImages(showcaseImages));
-    }, []);
+    const orderedShowcaseImages = showcaseImages;
 
     useEffect(() => {
         const hasVisited = sessionStorage.getItem("techliar_has_visited");

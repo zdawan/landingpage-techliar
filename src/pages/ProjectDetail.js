@@ -5,7 +5,6 @@ import FinalCTA from "../components/FinalCTA";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
 import EngineeringProcess from "@/components/EngineeringProcess";
 import ProjectInfo from "@/components/ProjectInfo";
 import ProjectGallery from "@/components/ProjectGallery";
@@ -13,8 +12,8 @@ import ProjectGallery from "@/components/ProjectGallery";
 const projectsData = [
   {
     id: "defense-vehicle",
-    slug: "defense-vehicle",
-    aliases: ["defense", "defense-tactical-mobility"],
+    slug: "automotive-projects",
+    aliases: ["defense-vehicle", "defense", "defense-tactical-mobility"],
     title: "Automotive Projects",
     subtitle: "Three-Wheeler Vehicles & Mobility Engineering",
     category: "Automotive Engineering & Mobility",
@@ -183,20 +182,7 @@ const projectsData = [
 ];
 
 export default function ProjectDetail() {
-    const params = useParams();
-    const searchParams = useSearchParams();
-    const urlSlug = params?.slug || searchParams?.get("project") || searchParams?.get("slug");
-
-    const matchedProject = urlSlug
-        ? projectsData.find(
-            (p) =>
-                p.slug === urlSlug ||
-                p.id === urlSlug ||
-                (p.aliases && p.aliases.includes(urlSlug))
-        )
-        : null;
-
-    const selectedProject = matchedProject || projectsData[0];
+    const selectedProject = projectsData[0];
 
     return (
         <main className="bg-white overflow-hidden min-h-screen flex flex-col justify-between">

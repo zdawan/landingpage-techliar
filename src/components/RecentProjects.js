@@ -8,7 +8,7 @@ import { Diamond, ArrowUpRight, Car, Sprout, Shield } from "lucide-react";
 const projects = [
     {
         id: "01",
-        slug: "3-wheeler-vehicle",
+        slug: "automotive-projects",
         title: "3-Wheeler Vehicle",
         description: "Building innovative solutions for next-generation mobility.",
         image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600&auto=format&fit=crop&q=80",
@@ -16,7 +16,7 @@ const projects = [
     },
     {
         id: "02",
-        slug: "coconut-harvester",
+        slug: "automotive-projects",
         title: "Coconut Harvester",
         description: "Building innovative solutions for smarter agriculture.",
         image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&auto=format&fit=crop&q=80",
@@ -24,7 +24,7 @@ const projects = [
     },
     {
         id: "03",
-        slug: "defense-vehicle",
+        slug: "automotive-projects",
         title: "Automotive Projects",
         description: "Building innovative solutions for advanced mobility.",
         image: "/contents/0264.jpg.jpeg",

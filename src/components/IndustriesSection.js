@@ -6,34 +6,32 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Diamond } from "lucide-react";
 
 const industries = [
-    {
-        number: "01",
-        title: "Defense",
-        description:
-            "Deep discovery into your market position, funnel",
-        icon: "/images/industries/defense.svg",
-    },
-    {
-        number: "02",
-        title: "Agriculture",
-        description:
-            "Deep discovery into your market position, funnel",
-        icon: "/images/industries/agri.svg",
-    },
-    {
-        number: "03",
-        title: "Automotive",
-        description:
-            "Deep discovery into your market position, funnel",
-        icon: "/images/industries/automotive.svg",
-    },
-    {
-        number: "04",
-        title: "Manufacturing",
-        description:
-            "Deep discovery into your market position, funnel",
-        icon: "/images/industries/manuf.svg",
-    },
+  {
+    number: "01",
+    title: "Defense",
+    description:
+      "Rugged vehicle and equipment engineering for demanding conditions.",
+    icon: "/images/industries/defense.svg",
+  },
+  {
+    number: "02",
+    title: "Agriculture",
+    description:
+      "Machines that reduce manual effort in harvesting and field work.",
+    icon: "/images/industries/agri.svg",
+  },
+  {
+    number: "03",
+    title: "Automotive",
+    description: "Component and system development, from design to testing.",
+    icon: "/images/industries/automotive.svg",
+  },
+  {
+    number: "04",
+    title: "Manufacturing",
+    description: "Automation and monitoring to reduce downtime.",
+    icon: "/images/industries/manuf.svg",
+  },
 ];
 
 function IndustryCard({ industry, tabIndex = 0 }) {
