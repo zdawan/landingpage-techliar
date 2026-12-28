@@ -6,30 +6,31 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Diamond, ArrowUpRight, Car, Sprout, Shield } from "lucide-react";
 
 const projects = [
-    {
-        id: "01",
-        slug: "automotive-projects",
-        title: "3-Wheeler Vehicle",
-        description: "Building innovative solutions for next-generation mobility.",
-        image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600&auto=format&fit=crop&q=80",
-        icon: Car,
-    },
-    {
-        id: "02",
-        slug: "automotive-projects",
-        title: "Coconut Harvester",
-        description: "Building innovative solutions for smarter agriculture.",
-        image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&auto=format&fit=crop&q=80",
-        icon: Sprout,
-    },
-    {
-        id: "03",
-        slug: "automotive-projects",
-        title: "Automotive Projects",
-        description: "Building innovative solutions for advanced mobility.",
-        image: "/contents/0264.jpg.jpeg",
-        icon: Shield,
-    },
+  {
+    id: "01",
+    slug: "automotive-projects",
+    title: "3-Wheeler Vehicle",
+    description: "Building innovative solutions for next-generation mobility.",
+    image: "/contents/0273.jpg.jpeg",
+    icon: Car,
+  },
+  {
+    id: "02",
+    slug: "automotive-projects",
+    title: "Coconut Harvester",
+    description: "Building innovative solutions for smarter agriculture.",
+    image: "/contents/right studio light.png",
+    imagePosition: "center bottom",
+    icon: Sprout,
+  },
+  {
+    id: "03",
+    slug: "automotive-projects",
+    title: "Automotive Projects",
+    description: "Building innovative solutions for advanced mobility.",
+    image: "/contents/0264.jpg.jpeg",
+    icon: Shield,
+  },
 ];
 
 export default function RecentProjects() {
@@ -283,6 +284,7 @@ export default function RecentProjects() {
                                 duration: 0.7,
                                 ease: [0.16, 1, 0.3, 1],
                             }}
+                            style={{ objectPosition: activeProject.imagePosition || "center" }}
                             className="absolute inset-0 h-full w-full object-cover"
                         />
 

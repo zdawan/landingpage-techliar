@@ -120,8 +120,7 @@ const projectsData = [
     title: "Coconut Harvester",
     subtitle: "Robotic Tree-Climbing & Automated Harvester",
     category: "Agricultural Automation & Design",
-    image:
-      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&auto=format&fit=crop&q=80",
+    image: "/contents/0264.jpg.jpeg",
     statsLeft: {
       label: "Reach",
       value: "45 Feet",
@@ -153,8 +152,7 @@ const projectsData = [
     title: "3-Wheeler Vehicle",
     subtitle: "Modular Electric Commercial Vehicle Platform",
     category: "Electric Mobility & Bio-Automation",
-    image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600&auto=format&fit=crop&q=80",
+    image: "/contents/0264.jpg.jpeg",
     statsLeft: {
       label: "Payload",
       value: "800 kg",
